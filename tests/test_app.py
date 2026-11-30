@@ -22,9 +22,13 @@ def test_empty_inventory():
     assert calculate_total([]) == 0
     
 def test_generate_checksum():
-    assert generate_checksum("inventory") == \
-        generate_checksum("inventory")
-        
+    result = generate_checksum("abc")
+    
+    assert len(result) == 64
+    assert result == (
+        "ba7816bf8f01cfea414140de5dae2223"
+        "b00361a396177a9cb410ff61f20015ad"
+    )        
 def test_low_stock_item():
     items = [
         {"name": "Laptop", "quantity": 2},
