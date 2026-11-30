@@ -11,7 +11,7 @@ def calculate_total(items):
     )
     
 def generate_checksum(content):
-    return hashlib.md5(content.encode()).hexdigest()
+    return hashlib.sha256(content.encode()).hexdigest()
 
 def get_low_stock_items(items, threshold=5):
     return[
